@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ScriptAI — Generate Viral Scripts in Seconds</title>
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Cabinet+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #050508;
+  --surface: #0d0d14;
+  --surface2: #13131e;
+  --border: #1e1e2e;
+  --accent: #00e5ff;
+  --accent2: #ff3cac;
+  --accent3: #7b2fff;
+  --text: #f0f0ff;
+  --muted: #5a5a7a;
+  --success: #00ffaa;
+}
+
+body {
+  font-family: 'Cabinet Grotesk', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(123,47,255,0.15) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 90% 90%, rgba(0,229,255,0.08) 0%, transparent 60%);
+}
+
+/* NAVBAR */
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 40px;
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(5,5,8,0.8);
+}
+
+.logo {
+  font-family: 'Clash Display', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--accent), var(--accent3));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(--text); }
+
+.nav-cta {
+  background: linear-gradient(135deg, var(--accent3), var(--accent2));
+  color: white;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 10px;
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 0 20px rgba(123,47,255,0.3);
+}
+
+.nav-cta:hover { transform: translateY(-2px); box-shadow: 0 0 30px rgba(123,47,255,0.5); }
+
+/* HERO */
+.hero {
+  text-align: center;
+  padding: 100px 20px 60px;
+  max-width: 800px;
+  margin: 0 auto;
+  animation: fadeUp 0.8s ease both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0,229,255,0.08);
+  border: 1px solid rgba(0,229,255,0.2);
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 30px;
+}
+
+.hero h1 {
+  font-family: 'Clash Display', sans-serif;
+  font-size: clamp(36px, 6vw, 72px);
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 24px;
+}
+
+.hero h1 span {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+  font-size: 18px;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 40px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-btns {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent3), var(--accent2));
+  color: white;
+  border: none;
+  padding: 16px 36px;
+  border-radius: 12px;
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 0 30px rgba(123,47,255,0.4);
+}
+
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 0 50px rgba(123,47,255,0.6); }
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 16px 36px;
+  border-radius: 12px;
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+/* STATS */
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+  padding: 40px 20px;
+  flex-wrap: wrap;
+  animation: fadeUp 0.8s ease 0.2s both;
+}
+
+.stat { text-align: center; }
+.stat-num {
+  font-family: 'Clash Display', sans-serif;
+  font-size: 36px;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--accent), var(--accent3));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.stat-label { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+/* MAIN TOOL */
+.tool-section {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 60px 20px;
+  animation: fadeUp 0.8s ease 0.3s both;
+}
+
+.tool-section h2 {
+  font-family: 'Clash Display', sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.tool-section p {
+  text-align: center;
+  color: var(--muted);
+  margin-bottom: 40px;
+}
+
+.tool-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+.tool-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent3), var(--accent), transparent);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group.full { grid-column: 1 / -1; }
+
+label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+input, select, textarea {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  color: var(--text);
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-size: 15px;
+  outline: none;
+  transition: all 0.2s;
+  width: 100%;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--accent3);
+  box-shadow: 0 0 0 3px rgba(123,47,255,0.1);
+}
+
+select option { background: var(--surface2); }
+
+textarea { resize: vertical; min-height: 100px; }
+
+/* Platform selector */
+.platform-btns {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.platform-btn {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.platform-btn.active {
+  background: rgba(123,47,255,0.15);
+  border-color: var(--accent3);
+  color: var(--accent3);
+}
+
+.platform-btn:hover { border-color: var(--accent3); color: var(--accent3); }
+
+/* Generate button */
+.generate-btn {
+  width: 100%;
+  background: linear-gradient(135deg, var(--accent3), var(--accent2));
+  color: white;
+  border: none;
+  padding: 18px;
+  border-radius: 14px;
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: 10px;
+  box-shadow: 0 0 30px rgba(123,47,255,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.generate-btn:hover { transform: translateY(-2px); box-shadow: 0 0 50px rgba(123,47,255,0.5); }
+.generate-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+/* Result area */
+.result-area {
+  display: none;
+  margin-top: 30px;
+  animation: fadeUp 0.5s ease both;
+}
+
+.result-area.show { display: block; }
+
+.result-tabs {
+  display: flex;
+  gap: 4px;
+  background: var(--surface2);
+  padding: 4px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.result-tab {
+  flex: 1;
+  padding: 10px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+  border-radius: 10px;
+  transition: all 0.2s;
+  border: none;
+  background: transparent;
+  font-family: 'Cabinet Grotesk', sans-serif;
+}
+
+.result-tab.active {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.result-content {
+  display: none;
+}
+
+.result-content.active { display: block; }
+
+.result-box {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  position: relative;
+}
+
+.result-text {
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--text);
+  white-space: pre-wrap;
+  min-height: 100px;
+}
+
+.copy-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: rgba(123,47,255,0.15);
+  border: 1px solid rgba(123,47,255,0.3);
+  color: var(--accent3);
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.copy-btn:hover { background: rgba(123,47,255,0.25); }
+
+/* Loading */
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 40px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.spinner {
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--border);
+  border-top-color: var(--accent3);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* PRICING */
+.pricing {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 80px 20px;
+}
+
+.pricing h2 {
+  font-family: 'Clash Display', sans-serif;
+  font-size: 36px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.pricing > p {
+  text-align: center;
+  color: var(--muted);
+  margin-bottom: 50px;
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.pricing-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 30px;
+  position: relative;
+  transition: all 0.3s;
+}
+
+.pricing-card:hover { transform: translateY(-5px); border-color: var(--accent3); }
+
+.pricing-card.popular {
+  border-color: var(--accent3);
+  background: linear-gradient(135deg, rgba(123,47,255,0.1), rgba(255,60,172,0.05));
+}
+
+.popular-badge {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, var(--accent3), var(--accent2));
+  color: white;
+  padding: 4px 16px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.plan-name {
+  font-family: 'Clash Display', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.plan-price {
+  font-family: 'Clash Display', sans-serif;
+  font-size: 42px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  background: linear-gradient(135deg, var(--accent), var(--accent3));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.plan-period { font-size: 13px; color: var(--muted); margin-bottom: 24px; }
+
+.plan-features {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.plan-features li {
+  font-size: 14px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.plan-features li::before {
+  content: '✓';
+  color: var(--success);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.plan-btn {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.plan-btn.outline {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.plan-btn.outline:hover { border-color: var(--accent3); color: var(--accent3); }
+
+.plan-btn.filled {
+  background: linear-gradient(135deg, var(--accent3), var(--accent2));
+  border: none;
+  color: white;
+  box-shadow: 0 0 20px rgba(123,47,255,0.3);
+}
+
+.plan-btn.filled:hover { box-shadow: 0 0 40px rgba(123,47,255,0.5); transform: translateY(-2px); }
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 40px 20px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+footer span { color: var(--accent3); }
+
+/* Responsive */
+@media (max-width: 768px) {
+  nav { padding: 16px 20px; }
+  .nav-links { display: none; }
+  .form-grid { grid-template-columns: 1fr; }
+  .pricing-grid { grid-template-columns: 1fr; }
+  .tool-card { padding: 24px; }
+  .stats { gap: 30px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo">ScriptAI ⚡</div>
+  <ul class="nav-links">
+    <li><a href="#tool">Tool</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('tool').scrollIntoView({behavior:'smooth'})">Try Free →</button>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">⚡ Powered by Claude AI</div>
+  <h1>Generate <span>Viral Scripts</span><br>in Seconds</h1>
+  <p>Stop staring at a blank page. ScriptAI generates professional TikTok & YouTube scripts, titles, descriptions and hashtags instantly with AI.</p>
+  <div class="hero-btns">
+    <button class="btn-primary" onclick="document.getElementById('tool').scrollIntoView({behavior:'smooth'})">Generate Free Script →</button>
+    <button class="btn-secondary" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">See Pricing</button>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat">
+    <div class="stat-num">10K+</div>
+    <div class="stat-label">Scripts Generated</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">500+</div>
+    <div class="stat-label">Happy Creators</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">5sec</div>
+    <div class="stat-label">Average Generation</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">10+</div>
+    <div class="stat-label">Languages Supported</div>
+  </div>
+</div>
+
+<!-- MAIN TOOL -->
+<div class="tool-section" id="tool">
+  <h2>✍️ Generate Your Script</h2>
+  <p>Fill in the details below and let AI do the magic</p>
+
+  <div class="tool-card">
+    <div class="form-grid">
+
+      <div class="form-group full">
+        <label>📌 Video Topic</label>
+        <input type="text" id="topic" placeholder="Ex: How to lose weight fast, 5 ways to make money online...">
+      </div>
+
+      <div class="form-group full">
+        <label>🎯 Platform</label>
+        <div class="platform-btns">
+          <button class="platform-btn active" onclick="setPlatform(this, 'TikTok')">🎵 TikTok</button>
+          <button class="platform-btn" onclick="setPlatform(this, 'YouTube Shorts')">📱 YouTube Shorts</button>
+          <button class="platform-btn" onclick="setPlatform(this, 'YouTube')">▶️ YouTube</button>
+          <button class="platform-btn" onclick="setPlatform(this, 'Instagram Reels')">📸 Instagram Reels</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>🗣️ Tone</label>
+        <select id="tone">
+          <option value="funny">😂 Funny & Entertaining</option>
+          <option value="serious">🎯 Serious & Educational</option>
+          <option value="motivational">🔥 Motivational</option>
+          <option value="storytelling">📖 Storytelling</option>
+          <option value="professional">💼 Professional</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>⏱️ Duration</label>
+        <select id="duration">
+          <option value="30 seconds">30 seconds</option>
+          <option value="60 seconds">60 seconds</option>
+          <option value="3 minutes">3 minutes</option>
+          <option value="5 minutes">5 minutes</option>
+          <option value="10 minutes">10 minutes</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>🌍 Language</label>
+        <select id="language">
+          <option value="English">🇬🇧 English</option>
+          <option value="French">🇫🇷 French</option>
+          <option value="Arabic">🇸🇦 Arabic</option>
+          <option value="Spanish">🇪🇸 Spanish</option>
+          <option value="Portuguese">🇧🇷 Portuguese</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>🎨 Target Audience</label>
+        <select id="audience">
+          <option value="general">👥 General</option>
+          <option value="teenagers">🧑 Teenagers</option>
+          <option value="young adults">💪 Young Adults</option>
+          <option value="parents">👨‍👩‍👧 Parents</option>
+          <option value="entrepreneurs">💼 Entrepreneurs</option>
+          <option value="students">📚 Students</option>
+        </select>
+      </div>
+
+    </div>
+
+    <button class="generate-btn" id="generateBtn" onclick="generateScript()">
+      ⚡ Generate Script Now
+    </button>
+
+    <!-- RESULT -->
+    <div class="result-area" id="resultArea">
+      <div class="result-tabs">
+        <button class="result-tab active" onclick="showTab('script')">📝 Script</button>
+        <button class="result-tab" onclick="showTab('title')">🎯 Titles</button>
+        <button class="result-tab" onclick="showTab('description')">📋 Description</button>
+        <button class="result-tab" onclick="showTab('hashtags')">🏷️ Hashtags</button>
+      </div>
+
+      <div class="result-content active" id="tab-script">
+        <div class="result-box">
+          <button class="copy-btn" onclick="copyContent('script-text')">📋 Copy</button>
+          <div class="result-text" id="script-text"></div>
+        </div>
+      </div>
+
+      <div class="result-content" id="tab-title">
+        <div class="result-box">
+          <button class="copy-btn" onclick="copyContent('title-text')">📋 Copy</button>
+          <div class="result-text" id="title-text"></div>
+        </div>
+      </div>
+
+      <div class="result-content" id="tab-description">
+        <div class="result-box">
+          <button class="copy-btn" onclick="copyContent('description-text')">📋 Copy</button>
+          <div class="result-text" id="description-text"></div>
+        </div>
+      </div>
+
+      <div class="result-content" id="tab-hashtags">
+        <div class="result-box">
+          <button class="copy-btn" onclick="copyContent('hashtags-text')">📋 Copy</button>
+          <div class="result-text" id="hashtags-text"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRICING -->
+<div class="pricing" id="pricing">
+  <h2>💰 Simple Pricing</h2>
+  <p>Start free, upgrade when you're ready</p>
+
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <div class="plan-name">Free</div>
+      <div class="plan-price">$0</div>
+      <div class="plan-period">forever</div>
+      <ul class="plan-features">
+        <li>3 scripts per month</li>
+        <li>TikTok & YouTube</li>
+        <li>2 languages</li>
+        <li>Basic tones</li>
+      </ul>
+      <button class="plan-btn outline">Get Started Free</button>
+    </div>
+
+    <div class="pricing-card popular">
+      <div class="popular-badge">🔥 Most Popular</div>
+      <div class="plan-name">Pro</div>
+      <div class="plan-price">$19</div>
+      <div class="plan-period">per month</div>
+      <ul class="plan-features">
+        <li>Unlimited scripts</li>
+        <li>All platforms</li>
+        <li>10+ languages</li>
+        <li>All tones & styles</li>
+        <li>Priority support</li>
+      </ul>
+      <button class="plan-btn filled">Start Pro →</button>
+    </div>
+
+    <div class="pricing-card">
+      <div class="plan-name">Business</div>
+      <div class="plan-price">$49</div>
+      <div class="plan-period">per month</div>
+      <ul class="plan-features">
+        <li>Everything in Pro</li>
+        <li>5 team members</li>
+        <li>API access</li>
+        <li>Custom branding</li>
+        <li>Dedicated support</li>
+      </ul>
+      <button class="plan-btn outline">Contact Us</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>Built with ❤️ using <span>Claude AI</span> · ScriptAI © 2026</p>
+</footer>
+
+<script>
+let selectedPlatform = 'TikTok';
+
+function setPlatform(btn, platform) {
+  document.querySelectorAll('.platform-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  selectedPlatform = platform;
+}
+
+function showTab(tab) {
+  document.querySelectorAll('.result-tab').forEach((t, i) => {
+    t.classList.toggle('active', ['script','title','description','hashtags'][i] === tab);
+  });
+  document.querySelectorAll('.result-content').forEach(c => c.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+}
+
+function copyContent(id) {
+  const text = document.getElementById(id).innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = event.target;
+    btn.textContent = '✅ Copied!';
+    setTimeout(() => btn.textContent = '📋 Copy', 2000);
+  });
+}
+
+async function generateScript() {
+  const topic = document.getElementById('topic').value.trim();
+  if (!topic) {
+    alert('Please enter a video topic!');
+    return;
+  }
+
+  const tone = document.getElementById('tone').value;
+  const duration = document.getElementById('duration').value;
+  const language = document.getElementById('language').value;
+  const audience = document.getElementById('audience').value;
+
+  const btn = document.getElementById('generateBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<div class="spinner"></div> Generating...';
+
+  const resultArea = document.getElementById('resultArea');
+  resultArea.classList.add('show');
+
+  document.getElementById('script-text').innerHTML = '<div class="loading"><div class="spinner"></div> Generating your script...</div>';
+  document.getElementById('title-text').innerHTML = '<div class="loading"><div class="spinner"></div> Generating titles...</div>';
+  document.getElementById('description-text').innerHTML = '<div class="loading"><div class="spinner"></div> Generating description...</div>';
+  document.getElementById('hashtags-text').innerHTML = '<div class="loading"><div class="spinner"></div> Generating hashtags...</div>';
+
+  const prompt = `You are a professional viral content creator. Generate the following for a ${selectedPlatform} video:
+
+Topic: ${topic}
+Platform: ${selectedPlatform}
+Tone: ${tone}
+Duration: ${duration}
+Language: ${language}
+Target Audience: ${audience}
+
+Respond ONLY in JSON format with these exact keys:
+{
+  "script": "Complete word-by-word script with hooks, body and call to action. Include stage directions in [brackets].",
+  "titles": "5 viral title options numbered 1-5",
+  "description": "Full optimized description with emojis and call to action",
+  "hashtags": "30 relevant hashtags"
+}
+
+Make everything in ${language}. Make it viral, engaging and optimized for ${selectedPlatform}.`;
+
+  try {
+    const response = await fetch('https://api.openai.com/v1/chat/completions', {
+      method: 'POST',
+      headers: { 
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer METS-TA-CLÉ-ICI'
+      },
+      body: JSON.stringify({
+        model: 'gpt-4o-mini',
+        max_tokens: 1000,
+        messages: [{ role: 'user', content: prompt }]
+      })
+    });
+
+    const data = await response.json();
+    const text = data.choices?.[0]?.message?.content || '';
+
+    let parsed;
+    try {
+      const clean = text.replace(/```json|```/g, '').trim();
+      parsed = JSON.parse(clean);
+    } catch {
+      parsed = {
+        script: text,
+        titles: 'Could not parse titles',
+        description: 'Could not parse description',
+        hashtags: 'Could not parse hashtags'
+      };
+    }
+
+    document.getElementById('script-text').textContent = parsed.script || '';
+    document.getElementById('title-text').textContent = parsed.titles || '';
+    document.getElementById('description-text').textContent = parsed.description || '';
+    document.getElementById('hashtags-text').textContent = parsed.hashtags || '';
+
+    resultArea.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  } catch (err) {
+    document.getElementById('script-text').textContent = 'Error generating script. Please try again.';
+  }
+
+  btn.disabled = false;
+  btn.innerHTML = '⚡ Generate Script Now';
+}
+</script>
+</body>
+</html>
